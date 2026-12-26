@@ -2,13 +2,73 @@
 
 ## 1. Project Overview
 
-LinkChecker is a web-based application designed to check the availability and health of multiple website URLs. It allows users to enter URLs manually or upload a `.txt` file containing a list of URLs.
+LinkChecker is a web-based application that checks multiple website URLs and generates a useful report showing their availability.
 
-The application checks each URL and displays its HTTP status code, response time, final URL after redirects, and a meaningful result message.
+Users can enter URLs manually through a text area or upload a `.txt` file containing multiple URLs.
 
-The main objective is to identify working, broken, restricted, invalid, duplicate, and error-producing URLs through a simple dashboard.
+The application checks each URL and displays its HTTP status code, response time, final URL after redirects, and a meaningful explanation.
 
-## 2. Features
+The tool identifies working, broken, restricted, invalid, duplicate, and error-producing URLs. It also provides a summary of the results.
+
+## 2. Questions Before Starting
+
+Before developing this tool, I would ask the following questions:
+
+1. What should be considered a working website: a successful HTTP response or a completely loaded webpage?
+2. What timeout duration should be used for each URL request?
+3. Should the tool automatically follow website redirects?
+4. How should login-protected websites be classified?
+5. Should duplicate URLs be checked again or identified separately?
+6. What information should be included in the generated report?
+7. Should the tool continue checking the remaining URLs if one request fails?
+
+These questions help clarify the expected behaviour and avoid incorrect assumptions during development.
+
+## 3. Decisions and Assumptions
+
+Since some requirements were intentionally left open, I made the following decisions.
+
+### Definition of a Working Website
+
+A website is considered working when it returns a successful HTTP 2xx response.
+
+The tool checks HTTP availability rather than verifying whether the complete webpage renders correctly in a browser.
+
+### Request Timeout
+
+A timeout of 10 seconds is configured for HTTP requests.
+
+If a website does not respond within the configured timeout, the request is classified as an error. This prevents an unresponsive website from unnecessarily delaying the remaining checks.
+
+### Redirect Handling
+
+The tool automatically follows HTTP redirects up to a maximum of 5 redirects.
+
+The final destination URL is recorded in the `final_url` field. This allows users to identify whether a website has moved to another address.
+
+### Login-Protected Websites
+
+The tool does not attempt to log in or bypass authentication.
+
+- HTTP 401: Classified as restricted.
+- HTTP 403: Classified as restricted.
+- HTTP 429: Classified as restricted because of rate limiting.
+
+A restricted result does not necessarily mean the website is broken. It may require authentication, permissions, or a different access policy.
+
+### Duplicate URLs
+
+Duplicate detection is performed using normalized valid URLs. Repeated URLs are identified separately instead of being checked again.
+
+### Concurrent Processing
+
+A maximum of 5 URL checks are processed concurrently to improve performance while limiting simultaneous requests.
+
+### Supported URLs
+
+Only HTTP and HTTPS URLs are supported. URLs containing invalid hostnames or embedded credentials are rejected.
+
+## 4. Features
 
 - Check multiple website URLs at once.
 - Enter URLs manually using a text area.
@@ -22,7 +82,7 @@ The main objective is to identify working, broken, restricted, invalid, duplicat
 - Show a summary of scan results.
 - Continue processing other URLs when an individual check fails.
 
-## 3. Technology Stack
+## 5. Technology Stack
 
 ### Frontend
 - React
@@ -43,8 +103,7 @@ The main objective is to identify working, broken, restricted, invalid, duplicat
 - Git and GitHub
 - Swagger UI
 
-
-## 4. Project Structure
+## 6. Project Structure
 
 ```text
 LinkChecker/
@@ -59,7 +118,7 @@ LinkChecker/
 │   │   └── main.py
 │   │
 │   ├── requirements.txt
-│   └── venv/
+│   └── test_validator.py
 │
 ├── frontend/
 │   ├── src/
@@ -74,14 +133,17 @@ LinkChecker/
 │
 ├── reports/
 ├── samples/
+│   └── sample_urls.txt
+│
+├── .gitignore
 └── README.md
 ```
 
-## 5. Installation and Execution
+## 7. Installation and Execution
 
 ### Prerequisites
 
-- Python 3.10 
+- Python 3.10 or later
 - Node.js and npm
 - Git
 
@@ -99,10 +161,10 @@ Create a virtual environment:
 python -m venv venv
 ```
 
-Activate it on Windows:
+Activate it on Windows PowerShell:
 
-```bash
-venv\Scripts\activate
+```powershell
+.\venv\Scripts\Activate
 ```
 
 Install dependencies:
@@ -127,7 +189,7 @@ http://127.0.0.1:8000/docs
 
 ### Frontend Setup
 
-Open another terminal:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
@@ -149,7 +211,7 @@ Open the local frontend URL displayed in the terminal, usually:
 
 http://localhost:5173
 
-## 6. API Documentation
+## 8. API Documentation
 
 ### Check Multiple URLs
 
@@ -171,9 +233,7 @@ POST /api/links/check
 }
 ```
 
-**Response:**
-
-The API returns individual URL results and a summary containing the total number of URLs in each status category.
+The API returns individual URL results and a summary of the status categories.
 
 ### Result Fields
 
@@ -184,82 +244,76 @@ The API returns individual URL results and a summary containing the total number
 - `message`: Explanation of the result.
 - `response_time_ms`: Measured response time in milliseconds.
 
-## 7. URL Status Classification
+## 9. URL Status Classification
 
 | Status | Description |
 |---|---|
 | Working | Website returns a successful 2xx response. |
-| Broken | Website returns a 4xx client error, except specially classified restricted responses. |
+| Broken | Website returns a 4xx client error, except restricted responses. |
 | Restricted | Website returns 401, 403, or 429. |
 | Error | Server errors, timeouts, connection failures, or unexpected responses. |
-| Invalid | URL does not satisfy the supported URL validation rules. |
+| Invalid | URL does not satisfy supported URL validation rules. |
 | Duplicate | URL has already appeared in the submitted list. |
 
-## 8. Assumptions
+## 10. Edge Cases Tested and Handled
 
-- Only HTTP and HTTPS URLs are supported.
-- URLs must contain a valid hostname.
-- URLs containing embedded credentials are rejected.
-- The request timeout is configured to 10 seconds.
-- A maximum of 5 redirects is supported.
-- A maximum of 5 URL checks are processed concurrently.
-- Duplicate detection uses normalized valid URLs.
-- Website availability is determined using the HTTP response received by the application.
+The following scenarios were checked during development or handled by the implementation:
 
-## 9. Edge Cases Handled
+| Scenario | Expected behaviour |
+|---|---|
+| Multiple valid URLs | Check each URL and display results. |
+| Invalid URL format | Classify as invalid. |
+| Unsupported FTP protocol | Reject as invalid. |
+| Duplicate URLs | Identify repeated URLs separately. |
+| HTTP client errors | Classify according to status rules. |
+| HTTP server errors | Classify as error. |
+| Authentication-restricted websites | Classify as restricted for 401/403 responses. |
+| Request timeout | Handle timeout without stopping other checks. |
+| Connection failure | Display an error for the affected URL. |
+| Redirect responses | Follow redirects and record final URL. |
+| Redirect without Location header | Handle the unsuccessful redirect response. |
+| Excessive redirects or redirect loops | Stop after the configured redirect limit. |
+| Non-public or unreachable hostnames | Reject or report according to hostname validation and connection handling. |
+| One URL fails | Continue checking the remaining URLs. |
+| TXT file upload | Read and check URLs from the uploaded file. |
 
-- Empty URL input.
-- Invalid URL formats.
-- Unsupported protocols such as FTP.
-- Duplicate URLs.
-- Websites returning HTTP client errors.
-- Websites returning HTTP server errors.
-- Authentication-restricted websites.
-- Request timeouts.
-- Connection failures.
-- Redirect responses without a Location header.
-- Redirect loops or excessive redirects.
-- Non-public or unreachable hostnames.
-- Individual URL failures without stopping the remaining checks.
+**Testing note:** Timeout exception handling was verified using a temporarily reduced timeout configuration during development. The normal configured timeout was restored to 10 seconds afterward. Not every listed edge case was independently tested with a live website.
 
-## 10. Limitations
+## 11. Can a Link Fail in This Tool but Work in a Browser?
+
+Yes. A link can fail in LinkChecker but still work normally in someone's browser.
+
+Possible reasons include:
+
+- Some websites block automated HTTP requests or bots.
+- Websites may require authentication or an active login session.
+- Browser requests may contain cookies or headers that the tool does not send.
+- JavaScript-dependent websites may need browser-based rendering.
+- Network restrictions, firewalls, or temporary connectivity problems may affect automated requests.
+
+Therefore, LinkChecker checks HTTP accessibility and does not guarantee that every website will load successfully in every browser.
+
+## 12. Limitations
 
 - Some websites block automated HTTP requests.
-- A website may return an error even when it works normally in a browser.
-- JavaScript-dependent websites may require browser-based rendering for accurate verification.
+- JavaScript-dependent websites may require browser-based rendering.
 - Login-protected pages cannot be fully verified without authentication.
 - Network conditions can affect response times.
-- The current implementation does not store historical scan results in a database.
+- Historical scan results are not stored in a database.
 - DNS-based public-host checks provide basic protection but are not a complete production-grade SSRF defense.
 
-## 11. Testing
+## 13. Future Improvements
 
-The application was tested using the following scenarios:
+With more development time, I would consider:
 
-- Multiple valid URL checking.
-- Invalid URL validation.
-- Duplicate URL detection.
-- HTTP redirect handling.
-- Timeout exception handling.
-- Connection error handling.
-- Processing continuation when an individual URL fails.
-- Frontend and backend integration.
-- TXT file upload and URL scanning.
+- Adding historical scan reports.
+- Supporting CSV report exports.
+- Adding search and filtering for large result lists.
+- Improving browser-based website verification.
+- Adding automated unit and integration tests.
+- Improving DNS resolution security for production deployment.
 
-All tests were performed using the application frontend and Swagger API documentation. Test results were verified during development.
-
-
-
-## 12. Future Improvements
-
-- Add historical scan reports.
-- Support CSV report exports.
-- Add search and filtering for large result lists.
-- Improve browser-based website verification.
-- Add automated unit and integration tests.
-- Improve DNS resolution security for production deployment.
-
-## 13. AI Assistance Disclosure
+## 14. AI Assistance Disclosure
 
 AI tools were used as development assistance for understanding requirements, troubleshooting errors, reviewing implementation approaches, and preparing project documentation.
 
