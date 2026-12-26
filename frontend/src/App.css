@@ -1,0 +1,725 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 25px;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: #080f1c;
+  color: #e2e8f0;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+.dashboard {
+  min-height: 100vh;
+  background: #080f1c;
+}
+
+/* =========================================
+   2. SIDEBAR NAVBAR
+========================================= */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 245px;
+  height: 100vh;
+  padding: 28px 18px;
+  background: #0b1525;
+  border-right: 1px solid #243247;
+  z-index: 1000;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 55px;
+  padding: 0 3px;
+  font-size: 23px;
+  font-weight: 800;
+  color: #f1f5f9;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #23658c;
+  border-radius: 12px;
+  background: #12334b;
+  color: #67d5ff;
+  font-size: 21px;
+}
+
+.brand-highlight {
+  color: #38bdf8;
+}
+
+.sidebar-label {
+  margin: 0 0 16px 12px;
+  color: #71849e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 15px 13px;
+  margin-bottom: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #94a3b8;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-link i {
+  font-size: 17px;
+}
+
+.sidebar-link:hover {
+  color: #67d5ff;
+  background: rgba(14, 165, 233, 0.08);
+  border-color: rgba(56, 189, 248, 0.15);
+}
+
+.sidebar-link.active {
+  color: #67d5ff;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 165, 233, 0.18),
+    rgba(14, 165, 233, 0.04)
+  );
+  border-color: rgba(56, 189, 248, 0.2);
+}
+
+/* =========================================
+   3. MAIN CONTENT
+========================================= */
+
+.main-content {
+  width: calc(100% - 245px);
+  min-height: 100vh;
+  margin-left: 245px;
+  padding: 38px 45px;
+  max-width: 1700px;
+}
+
+#dashboard,
+#scanner,
+#results {
+  scroll-margin-top: 25px;
+}
+
+/* =========================================
+   4. WELCOME SECTION
+========================================= */
+
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 32px;
+  padding: 30px 32px;
+  border: 1px solid #24364c;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #101f35, #0d1b2e);
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: #38bdf8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.welcome-section h1 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.welcome-section p {
+  max-width: 580px;
+  margin: 12px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.hero-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 90px;
+  height: 90px;
+  border: 1px solid #245477;
+  border-radius: 20px;
+  background: rgba(14, 165, 233, 0.1);
+  color: #38bdf8;
+  font-size: 45px;
+}
+
+/* =========================================
+   5. COMMON PANEL STYLES
+========================================= */
+
+.panel {
+  padding: 27px;
+  border: 1px solid #24364c;
+  border-radius: 15px;
+  background: #101c2e;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.panel-heading h5,
+.section-heading h5 {
+  color: #e2e8f0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.panel-subtitle {
+  color: #8495aa;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.panel-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: rgba(14, 165, 233, 0.12);
+  color: #38bdf8;
+  font-size: 22px;
+}
+
+.tag {
+  padding: 7px 11px;
+  border: 1px solid #28516b;
+  border-radius: 6px;
+  background: rgba(14, 165, 233, 0.08);
+  color: #67d5ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   6. URL SCANNER
+========================================= */
+
+.scanner-panel {
+  margin-bottom: 35px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 11px;
+  color: #a9b8ca;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.scanner-input {
+  width: 100%;
+  padding: 16px;
+  resize: vertical;
+  border: 1px solid #31445c;
+  border-radius: 10px;
+  outline: none;
+  background: #0b1627;
+  color: #dbeafe;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.9;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scanner-input::placeholder {
+  color: #62748b;
+}
+
+.scanner-input:focus {
+  border-color: #0ea5e9;
+  background: #0b1627;
+  color: #dbeafe;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+.helper-text {
+  color: #8292a7;
+  font-size: 11px;
+}
+
+/* =========================================
+   7. FILE UPLOAD
+========================================= */
+
+.upload-box {
+  padding: 25px 20px;
+  border: 2px dashed #344b65;
+  border-radius: 12px;
+  background: #0c192b;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.upload-box:hover {
+  border-color: #0ea5e9;
+  background: #102137;
+}
+
+.upload-box > i {
+  color: #38bdf8;
+  font-size: 34px;
+}
+
+.upload-title {
+  margin: 9px 0 5px;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 17px;
+  border: 1px solid #27658a;
+  border-radius: 8px;
+  background: #12334b;
+  color: #7dd3fc;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-button:hover {
+  border-color: #38bdf8;
+  background: #17435f;
+}
+
+/* =========================================
+   8. SCAN BUTTON
+========================================= */
+
+.scan-button {
+  padding: 13px;
+  border: 1px solid #0284c7;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #0284c7, #2563eb);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.scan-button:hover:not(:disabled) {
+  border-color: #38bdf8;
+  background: linear-gradient(90deg, #0369a1, #1d4ed8);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.2);
+}
+
+.scan-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.scan-note {
+  color: #71849e;
+  font-size: 10px;
+}
+
+/* =========================================
+   9. ERROR MESSAGE
+========================================= */
+
+.alert-danger {
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 9px;
+  background: rgba(127, 29, 29, 0.2);
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+/* =========================================
+   10. SUMMARY CARDS
+========================================= */
+
+.overview-section {
+  margin-top: 35px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.metric-card {
+  min-height: 125px;
+  padding: 20px;
+  border: 1px solid #24364c;
+  border-radius: 12px;
+  background: #101c2e;
+  transition: all 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  border-color: #37617c;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+}
+
+.metric-title {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.metric-icon {
+  font-size: 21px;
+}
+
+.metric-value {
+  color: #f1f5f9;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.blue {
+  color: #38bdf8;
+}
+
+.green {
+  color: #4ade80;
+}
+
+.red {
+  color: #fb7185;
+}
+
+.orange {
+  color: #fb923c;
+}
+
+.purple {
+  color: #c084fc;
+}
+
+.cyan {
+  color: #22d3ee;
+}
+
+/* =========================================
+   11. RESULTS TABLE
+========================================= */
+
+.results-panel {
+  margin-top: 35px;
+}
+
+.results-heading-icon {
+  color: #38bdf8;
+  font-size: 24px;
+}
+
+.results-table {
+  margin-bottom: 0;
+  --bs-table-bg: transparent;
+  --bs-table-color: #cbd5e1;
+  --bs-table-border-color: #293b51;
+  font-size: 12px;
+}
+
+.results-table th {
+  padding: 14px 12px;
+  border-bottom: 1px solid #34465c;
+  color: #8295ac;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.results-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #24364c;
+  color: #cbd5e1;
+}
+
+.results-table tbody tr:hover td {
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.url-cell {
+  min-width: 190px;
+  color: #7dd3fc !important;
+  overflow-wrap: anywhere;
+}
+
+.message-cell {
+  min-width: 190px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   12. RESULT STATUS BADGES
+========================================= */
+
+.result-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-working {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.status-broken {
+  background: rgba(244, 63, 94, 0.12);
+  color: #fb7185;
+}
+
+.status-restricted {
+  background: rgba(249, 115, 22, 0.12);
+  color: #fb923c;
+}
+
+.status-invalid {
+  background: rgba(168, 85, 247, 0.12);
+  color: #c084fc;
+}
+
+.status-error {
+  background: rgba(234, 179, 8, 0.12);
+  color: #facc15;
+}
+
+.status-duplicate {
+  background: rgba(148, 163, 184, 0.12);
+  color: #94a3b8;
+}
+
+/* =========================================
+   13. EMPTY RESULTS STATE
+========================================= */
+
+.empty-state {
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 17px;
+  border: 1px solid #29455f;
+  border-radius: 16px;
+  background: #10243a;
+  color: #38bdf8;
+  font-size: 25px;
+}
+
+.empty-state h6 {
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.empty-state p {
+  margin-top: 7px;
+  color: #8292a7;
+  font-size: 12px;
+}
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+.footer {
+  padding: 30px 10px 10px;
+  color: #71849e;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* =========================================
+   15. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 210px;
+    padding: 25px 13px;
+  }
+
+  .main-content {
+    width: calc(100% - 210px);
+    margin-left: 210px;
+    padding: 30px 25px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .welcome-section {
+    padding: 25px;
+  }
+}
+
+/* =========================================
+   16. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid #243247;
+  }
+
+  .brand {
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  .sidebar-label {
+    margin-bottom: 9px;
+  }
+
+  .sidebar-link {
+    display: inline-flex;
+    width: auto;
+    margin: 0 5px 5px 0;
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 22px 17px;
+  }
+
+  .welcome-section {
+    padding: 23px;
+  }
+
+  .hero-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-section {
+    padding: 19px;
+  }
+
+  .welcome-section h1 {
+    font-size: 24px;
+  }
+
+  .welcome-section p {
+    font-size: 12px;
+  }
+
+  .hero-icon {
+    display: none;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+  }
+
+  .tag {
+    font-size: 8px;
+    padding: 6px 8px;
+  }
+
+  .metric-card {
+    min-height: 110px;
+    padding: 15px;
+  }
+
+  .metric-value {
+    font-size: 24px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .results-table {
+    font-size: 11px;
+  }
+}
