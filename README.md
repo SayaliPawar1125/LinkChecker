@@ -42,7 +42,7 @@ The main objective is to identify working, broken, restricted, invalid, duplicat
 - Visual Studio Code
 - Git and GitHub
 - Swagger UI
-- Postman (optional)
+
 
 ## 4. Project Structure
 
@@ -81,7 +81,7 @@ LinkChecker/
 
 ### Prerequisites
 
-- Python 3.10 or later
+- Python 3.10 
 - Node.js and npm
 - Git
 
